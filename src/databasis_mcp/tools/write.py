@@ -599,7 +599,7 @@ def _fetch_table_columns(table_id: str, env: str) -> list[dict]:
     """
     All columns ({id, name}) for a table, via the top-level allColumn query.
 
-    Unlike the nested tables{columns(first: 200)} path used by get_dataset —
+    Unlike the nested tables{columns(first: 100)} path used by get_dataset —
     which caps at 200 columns — allColumn(table_Id:) returns every column, so
     this is safe for wide tables (400+ columns).
     """

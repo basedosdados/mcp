@@ -83,7 +83,7 @@ def preview_table(
     query($slug: String!) {
         allDataset(slug: $slug) {
             edges { node {
-                tables(first: 200) { edges { node {
+                tables(first: 100) { edges { node {
                     slug
                     cloudTables(first: 1) { edges { node {
                         gcpProjectId gcpDatasetId gcpTableId
@@ -252,10 +252,10 @@ def _get_tables_for_audit(gcp_dataset_id: str, env: str) -> dict:
     """Fetch tables for a GCP dataset ID via cloudTables — no slug dependency."""
     q = """
     query($gcpDatasetId: String!) {
-        allTable(cloudTables_GcpDatasetId: $gcpDatasetId, first: 200) {
+        allTable(cloudTables_GcpDatasetId: $gcpDatasetId, first: 100) {
             edges { node {
                 id slug
-                columns(first: 200) { edges { node { id name isPartition } } }
+                columns(first: 100) { edges { node { id name isPartition } } }
                 cloudTables(first: 1) { edges { node { gcpDatasetId gcpTableId } } }
             } }
         }
@@ -300,7 +300,7 @@ def _get_all_tables_for_audit(env: str) -> list[tuple[str, str, dict]]:
             pageInfo { hasNextPage endCursor }
             edges { node {
                 id slug
-                columns(first: 200) { edges { node { id name isPartition } } }
+                columns(first: 100) { edges { node { id name isPartition } } }
                 cloudTables(first: 1) { edges { node { gcpDatasetId gcpTableId } } }
             } }
         }

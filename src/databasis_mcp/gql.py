@@ -95,7 +95,7 @@ def _lookup_directory_column(directory_column_str: str, env: str) -> str | None:
             edges { node {
                 tables(first: 100) { edges { node {
                     slug
-                    columns(first: 200) { edges { node { id name } } }
+                    columns(first: 100) { edges { node { id name } } }
                 } } }
             } }
         }
@@ -140,7 +140,7 @@ def _fetch_all(
         after = f', after: "{cursor}"' if cursor else ""
         q = f"""
         query {{
-            {query_name}(first: 500{after}) {{
+            {query_name}(first: 100{after}) {{
                 pageInfo {{ hasNextPage endCursor }}
                 edges {{ node {{ {fields} }} }}
             }}
