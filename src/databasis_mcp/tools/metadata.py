@@ -310,11 +310,11 @@ def get_dataset(slug: str, env: str = "dev") -> dict:
                     organizations(first: 10) { edges { node { id slug } } }
                     themes(first: 10) { edges { node { id slug } } }
                     tags(first: 20) { edges { node { id slug } } }
-                    tables(first: 200) {
+                    tables(first: 100) {
                         edges {
                             node {
                                 id slug
-                                columns(first: 200) {
+                                columns(first: 100) {
                                     edges { node { id name isPartition coverageEntity { slug } } }
                                 }
                                 observationLevels(first: 20) {
